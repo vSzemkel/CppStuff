@@ -77,6 +77,8 @@
 
 ### How many pointers a std::shared_ptr can operate on? (aliasing constructor)
 
+### Explain what differs std::shared_ptr and std::weak_ptr. What wp.lock() returns?
+
 ### Can all int values (4 bytes) be exactly represented as floats (4 bytes)?
 
 significant is 23+1 bits only: (1 << 24) == 16777216
@@ -161,6 +163,14 @@ When explicitly noexcept(false) a destructor throwing while stack unwinding is a
 ### Given an array of K numbers, write out all the subsets, line by line
 
 ### Ship game: given a board, identify number of ships off all size
+
+### What technics can be used to improve software testing process
+- input shrinks by property-based testing supported by frameworks (QuickCheck)
+- fuzzing: generation of random and coverage-guided input data
+- flaky test detection: change test order to reveal test dependencies
+- differential testing: compare result from brute force implementation and optimized ones
+- mutation testing: deliberate bugs injection to validate test efficacy
+- canary releases: use real users as gradual testers 
 
 ### Write a function that computes digit length for positive integral
 

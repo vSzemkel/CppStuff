@@ -49,6 +49,9 @@ Below are some preferences regarding coding practices. They are opinionated but 
 - allocate memory to reduce cache misses (row major vs column major)
 - use modules or pimpl for large enough class implementations 
 
+## Design
+- abstraction is selective ignorance, in AI domain it is compression of a context
+- define what you need and not from who or how its going to be produced
 
 
 
