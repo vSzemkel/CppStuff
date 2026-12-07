@@ -75,8 +75,7 @@ const auto rand_in_range = [](const int ubound){ std::random_device seed; std::m
 
 int main(int, char**)
 {
-    std::vector<int> data;
-    data.resize(size);
+    std::vector<int> data(size);
     std::generate_n(data.begin(), size, []{ return rand_in_range(range); });
 
     rmq_t<int, true> rmq{data};
