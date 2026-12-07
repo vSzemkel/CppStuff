@@ -1,12 +1,14 @@
 // for general DP approach, see: \kickstart\2022\interesting_integers.cpp
 
-constexpr const int LEN = 19;
-int64_t factor10[LEN];
-
 // precompute factor10 up to the longest number
-factor10[0] = 1;
-for (int i = 1; i < LEN; ++i)
-    factor10[i] = 10 * factor10[i - 1];
+constinit const int LEN = 19;
+constinit const std::array<int64_t, LEN> factor10 = []() {
+    std::array<int64_t, LEN> ret;
+    ret[0] = 1;
+    for (int i = 1; i < LEN; ++i)
+        ret[i] = 10 * ret[i - 1];
+    return ret;
+}();
 
 assert(0 <= n && n < std::floor(log10(n)) + 1);
 nth_digit = d / factor10[n] % 10 // n == 0 for less significant

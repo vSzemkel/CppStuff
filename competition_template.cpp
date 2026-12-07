@@ -18,6 +18,7 @@
 #include <memory>
 #include <numeric>
 #include <optional>
+#include <print>
 #include <queue>
 #include <random>
 #include <set>
@@ -51,8 +52,8 @@ int main(int, char**)
     std::cin >> no_of_cases;
     for (int g = 1; g <= no_of_cases; ++g) {
         // /*attach_trap();*/ solve();
-        std::cout << std::format("Case #{}: {}\n", g, solve());
-        //std::cout << std::format("Case #{}: ", g) << (solve() ? "" : "IM") << "POSSIBLE\n";
+        std::println("Case #{}: {}", g, solve());
+        //std::println("Case #{}: ", g) << (solve() ? "" : "IM") << "POSSIBLE";
         //std::cout << std::format("Case #{}: ", g) << std::fixed << std::setprecision(9); solve(); std::cout << '\n';
     }
 }
@@ -63,8 +64,8 @@ Format:
 clang-format -i $TASKNAME$.cpp
 
 Compile:
-clang++.exe -Wall -Wextra -g -O0 -std=c++20 $TASKNAME$.cpp
-g++ -Wall -Wextra -g3 -Og -std=c++20 -fsanitize=address $TASKNAME$.cpp
+clang++.exe -Wall -Wextra -g -O0 -std=c++23 $TASKNAME$.cpp
+g++ -Wall -Wextra -g3 -Og -std=c++23 -fsanitize=address $TASKNAME$.cpp
 clang -Wall -Wextra -Og -ggdb3 -lstdc++ -std=c++20 $TASKNAME$.cpp
 
 Run:

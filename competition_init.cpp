@@ -1,8 +1,8 @@
 
 #include <iostream>
 #include <filesystem>
-#include <format>
 #include <fstream>
+#include <print>
 #include <string>
 
 constinit char g_seedname[] = "competition_template.cpp";
@@ -40,13 +40,13 @@ static bool init_input(const std::string& filename)
 int main(int argc, char* argv[])
 {
     if (argc != 2) {
-        std::cout << std::format("Usage: {} <task_name>\n", argv[0]);
+        std::println("Usage: {} <task_name>", argv[0]);
         return 1;
     }
 
     std::ifstream src{g_seedname};
     if (!src.good()) {
-        std::cerr << std::format("Template file: {} not found.\n", g_seedname);
+        std::println(std::cerr, "Template file: {} not found.", g_seedname);
         return 2;
     }
 
@@ -54,16 +54,16 @@ int main(int argc, char* argv[])
     std::string filename = replace_with + ".cpp";
     if (std::filesystem::exists(filename)) {
         if (!init_input(filename))
-            std::cout << std::format("Specialization for {} already exists.\n", replace_with);
+            std::println("Specialization for {} already exists.", replace_with);
         else
-            std::cout << std::format("Input data for {} restored.\n", replace_with);
+            std::println("Input data for {} restored.", replace_with);
         return 3;
     }
 
     std::string line;
     std::ofstream dst{filename};
     if (!dst.good()) {
-        std::cout << std::format("Task file name {} is invalid.\n", filename);
+        std::println("Task file name {} is invalid.", filename);
         return 4;
     }
 
@@ -84,7 +84,7 @@ int main(int argc, char* argv[])
 }
 
 /*
-clang++.exe -Wall -ggdb3 -O3 -std=c++20 competition_init.cpp -o competition_init.exe
+clang++.exe -Wall -ggdb3 -O3 -std=c++23 competition_init.cpp -o competition_init.exe
 
 competition_init task_name
 
