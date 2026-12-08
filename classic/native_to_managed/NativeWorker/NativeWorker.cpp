@@ -1,6 +1,6 @@
 #include "NativeWorker.h"
 
-#include <iostream>
+#include <print>
 
 #ifdef _MANAGED
 #error NativeWorker.cpp must be compiled without CLR support
@@ -9,12 +9,13 @@
 void NativeWorker::SetCallback(managed_function_t callback)
 {
     _callback = callback;
+    std::println("NativeWorker: callback set to {0}", reinterpret_cast<void*>(callback));
 }
 
 void NativeWorker::Run()
 {
     if (_callback != nullptr) {
-        std::cout << "NativeWorker: invoking callback" << std::endl;
+        std::println("NativeWorker: invoking callback");
         _callback(42);
     }
 }

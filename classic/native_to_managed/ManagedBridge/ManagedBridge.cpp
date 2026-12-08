@@ -11,10 +11,13 @@ public ref class ManagedBridge
   public:
     ManagedBridge()
     {
-        _worker = new NativeWorker();
+        // Prepare the managed delegate and keep a reference to it to prevent garbage collection
         CompletionDelegate^ callback = gcnew CompletionDelegate(this, &ManagedBridge::OnCompleted);
         _callbackHandle = GCHandle::Alloc(callback);
         IntPtr callbackPointer = Marshal::GetFunctionPointerForDelegate(callback);
+
+        // Create the native worker and set the callback to managed delegate
+        _worker = new NativeWorker();
         _worker->SetCallback(reinterpret_cast<managed_function_t>(callbackPointer.ToPointer()));
     }
 
@@ -25,6 +28,7 @@ public ref class ManagedBridge
 
     void Run()
     {
+        Console::WriteLine("Starting native worker.");
         _worker->Run();
     }
 
@@ -42,9 +46,8 @@ public ref class ManagedBridge
             _worker = nullptr;
         }
 
-        if (_callbackHandle.IsAllocated) {
+        if (_callbackHandle.IsAllocated)
             _callbackHandle.Free();
-        }
     }
 
     NativeWorker* _worker = nullptr;
