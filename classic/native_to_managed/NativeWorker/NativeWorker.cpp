@@ -6,6 +6,11 @@
 #error NativeWorker.cpp must be compiled without CLR support
 #endif
 
+extern "C" NATIVEWORKER_API int __stdcall NativeComputation(int value)
+{
+    return value * 17 - 4;
+}
+
 void NativeWorker::SetCallback(managed_function_t callback)
 {
     _callback = callback;

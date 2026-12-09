@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+	<OutDir>$(MSBuildThisFileDirectory)Output\</OutDir>
+	<OutputPath>$(MSBuildThisFileDirectory)Output\</OutputPath>
+	<TargetDir>$(MSBuildThisFileDirectory)Output\</TargetDir>
+	<TargetPath>$(MSBuildThisFileDirectory)Output\$(TargetName)$(TargetExt)</TargetPath>
+	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+</Project>

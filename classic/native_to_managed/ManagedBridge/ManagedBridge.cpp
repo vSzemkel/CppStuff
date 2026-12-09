@@ -33,9 +33,14 @@ public ref class ManagedBridge
     }
 
   private:
+    [DllImport("NativeWorker.dll", EntryPoint = "NativeComputation", CallingConvention = CallingConvention::StdCall, ExactSpelling = true)]
+    static int NativeComputation(int value);
+
     void OnCompleted(int value)
     {
         Console::WriteLine("ManagedBridge: received {0}", value);
+        int result = NativeComputation(2);
+        System::Diagnostics::Debug::Assert(result == 30);
     }
 
     !ManagedBridge()

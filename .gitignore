@@ -2,11 +2,16 @@
 /*.pdb
 /*.ilk
 /*.out
+*.user
 *.dSYM/
-a.*
 *.o
+a.*
+launchSettings.json
 .vs/
 .vscode/
 .vscode/ipch/
 *cppcheck-build*
+obj/
 out/
+Output/
+x64/
