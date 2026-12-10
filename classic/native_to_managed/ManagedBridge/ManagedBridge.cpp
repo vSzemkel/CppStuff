@@ -39,8 +39,10 @@ public ref class ManagedBridge
     void OnCompleted(int value)
     {
         Console::WriteLine("ManagedBridge: received {0}", value);
-        int result = NativeComputation(2);
-        System::Diagnostics::Debug::Assert(result == 30);
+
+        // Call the native computation function with InteropServices
+        int result = NativeComputation(value);
+        System::Diagnostics::Debug::Assert(result == 710);
     }
 
     !ManagedBridge()
